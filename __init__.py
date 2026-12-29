@@ -3,9 +3,8 @@
 from providers import register_provider
 from providers.base import ProviderProfile
 
-MODEL = "qwen/qwen3.8-27b"
-MODELS = (MODEL, "nvidia/nemotron-3.5-super-vl", "nvidia/nemotron-3.5-super-vl:free")
-EFFORTS = ("none", "low", "medium", "xhigh")
+MODELS = ("fortytwo/laser-blue", "deepseek/deepseek-v4.1-flash-1214", "qwen/qwen4-35b-a3b")
+EFFORTS = ("none", "minimal", "low", "medium", "high", "xhigh", "max")
 
 
 class FortytwoProfile(ProviderProfile):
@@ -17,13 +16,8 @@ class FortytwoProfile(ProviderProfile):
         effort = reasoning_config.get("effort")
         if effort is None:
             return {}, {}
-        # Map Hermes levels to the selected model's documented reasoning modes.
-        if context.get("model") in MODELS[1:]:
-            effort = {"minimal": "low", "medium": "low", "high": "xhigh",
-                      "max": "xhigh", "ultra": "xhigh"}.get(effort, effort)
-        else:
-            effort = {"minimal": "none", "high": "medium", "max": "xhigh",
-                      "ultra": "xhigh"}.get(effort, effort)
+        if effort == "ultra":
+            effort = "xhigh"
         if effort not in EFFORTS:
             raise ValueError(f"Unsupported reasoning effort: {effort}")
         return {}, {"reasoning_effort": effort}
@@ -48,6 +42,6 @@ register_provider(FortytwoProfile(
         "supports_reasoning": True,
         "supports_vision": True,
         "supports_tools": True,
-        "context_window": 262144,
+        "context_window": 1_048_576,
     } for model in MODELS},
 ))
