@@ -35,37 +35,24 @@ Create a key on the [API keys](https://platform.fortytwo.network/api-keys) page 
 Run `hermes model`, choose the Fortytwo provider and select a model from the table below. Hermes saves your selection as the default. From the command line:
 
 ```sh
-hermes --provider fortytwo --model qwen/qwen3.8-27b
+hermes --provider fortytwo --model fortytwo/laser-blue
 ```
 
 ## Models
 
 | Model ID | Name | Context (tokens) | Max output (tokens) | Input | Input price (USD / 1M tokens) | Output price (USD / 1M tokens) | Cached input price (USD / 1M tokens) |
 |---|---|---|---|---|---|---|---|
-| `qwen/qwen3.8-27b` | Qwen3.8 27B | 262,144 | 235,929 | text, image | 0.425 | 2.55 | 0.085 |
-| `nvidia/nemotron-3.5-super-vl` | Nemotron 3.5 Super VL | 262,144 | 235,929 | text, image | 0.15 | 0.45 | 0.015 |
-| `nvidia/nemotron-3.5-super-vl:free` | Nemotron 3.5 Super VL Free | 262,144 | 235,929 | text, image | 0 | 0 | 0 |
+| `fortytwo/laser-blue` | Laser Blue | 1,048,576 | 393,216 | text, image | 0.225 | 0.9 | 0.004 |
+| `deepseek/deepseek-v4.1-flash-1214` | DeepSeek V4.1 Flash 1214 | 1,048,576 | 393,216 | text, image | 0.15 | 0.6 | 0.003 |
+| `qwen/qwen4-35b-a3b` | Qwen4 35B-A3B | 1,048,576 | 131,072 | text, image | 0.06 | 0.36 | 0.003 |
 
-The free model is subject to Free tier limits and request collection; see [Free models](https://docs.fortytwo.network/docs/models#free-models).
-
-Current models: [Models](https://docs.fortytwo.network/docs/models). Current prices: [Pricing](https://docs.fortytwo.network/docs/pricing).
+Prices are standard rates before promotions. Current models: [Models](https://docs.fortytwo.network/docs/models). Current prices: [Pricing](https://docs.fortytwo.network/docs/pricing).
 
 ## Reasoning
 
 Use `--reasoning xhigh` when starting Hermes, or configure reasoning through `hermes model`. Fortytwo recommends **xhigh**.
 
-For Qwen:
-
-| Hermes level | Sent to the API as `reasoning_effort` |
-|---|---|
-| none, minimal | `none`: reasoning is turned off |
-| low | `low` |
-| medium, high | `medium` |
-| xhigh, max, ultra | `xhigh` |
-
-For both Nemotron variants, `none` disables reasoning, `minimal`/`low`/`medium` map to `low` (shorter reasoning), and `high`/`xhigh`/`max`/`ultra` map to `xhigh` (full reasoning).
-
-The plugin maps Hermes levels to each model's native modes. An unset effort leaves the API default in charge. Hermes reads Fortytwo's `reasoning` response field natively. Reasoning tokens count against the output limit.
+The plugin forwards `none`, `minimal`, `low`, `medium`, `high`, `xhigh` and `max` unchanged. Hermes's `ultra` maps to `xhigh`. Disabling reasoning sends `none`. An unset effort uses the API default (`medium`). Hermes reads Fortytwo's `reasoning` response field natively. Reasoning tokens count against the output limit.
 
 ## Environment variables
 
